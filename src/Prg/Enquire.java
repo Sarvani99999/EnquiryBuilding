@@ -22,13 +22,14 @@ public class Enquire {
         if (!dir.exists()) dir.mkdir();
 
        Thread.sleep(6000); // wait for live popup to load
+       // implicit wait for page load of all elements 
        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
              
-        driver.findElement(By.xpath("//*[@id='livchat_close']")).click();
-        System.out.println("Live popup closed on home page");
+       // driver.findElement(By.xpath("//*[@id='livchat_close']")).click();
+      //  System.out.println("Live popup closed on home page");
   
        // driver.findElement(By.xpath("//a[contains(text(),'Completed Projects')]")).click();
-      //  driver.findElement(By.cssSelector("a[class='nav-link']")).click();
+        driver.findElement(By.cssSelector(".nav-link")).click();
         
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("window.scrollBy(0,1000)");
